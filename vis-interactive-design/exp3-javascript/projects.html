@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="项目登记,个人项目,项目管理,Caspian">
+    <meta name="description" content="个人参与项目登记表 - 添加和管理个人项目信息">
+    <meta name="author" content="Caspian">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目登记表 - Caspian</title>
+
+    <!-- 引入外部CSS样式表（实验2成果） -->
+    <link rel="stylesheet" type="text/css" href="styles.css">
+
+    <!-- ===== 引入外部JavaScript文件（实验3新增） ===== -->
+    <script type="text/javascript" src="form-validation.js"></script>
+</head>
+<body>
+
+<!-- ============ 主表格开始 ============ -->
+<table class="main-table" border="0" cellpadding="0" cellspacing="0">
+
+    <!-- 顶部横幅 -->
+    <tr>
+        <td class="banner">
+            <h1>个人项目登记表</h1>
+            <h3>记录与展示个人参与的各项项目成果 | 华南农业大学 信息与计算科学专业</h3>
+        </td>
+    </tr>
+
+    <!-- 导航栏 -->
+    <tr>
+        <td class="navbar">
+            <a href="index.html">← 返回简历首页</a>
+            <a href="#form-section">填写表单</a>
+            <a href="#guide-section">填写指南</a>
+        </td>
+    </tr>
+
+    <!-- 主体内容 -->
+    <tr>
+        <td class="content-area">
+
+            <!-- ===== 表单填写区域 ===== -->
+            <div class="section" id="form-section">
+                <h2>一、项目信息登记</h2>
+                <p style="text-align:center; color:#7f8c8d;">
+                    请如实填写以下项目信息，所有带 <span style="color:#e74c3c;">*</span> 的字段为必填项。<br>
+                    <small>（已添加JavaScript验证：提交时将自动检查必填字段，空字段将标红提示）</small>
+                </p>
+
+                <div class="form-container">
+
+                    <!-- ===== 表单开始 ===== -->
+                    <!-- onsubmit绑定表单提交验证函数，由form-validation.js实现 -->
+                    <form id="projectForm" name="projectForm" onsubmit="return handleFormSubmit(event);">
+
+                        <!-- 项目标题 -->
+                        <div class="form-group">
+                            <label for="projectTitle">
+                                项目标题 <span class="required">*</span>
+                            </label>
+                            <input type="text" id="projectTitle" name="projectTitle"
+                                   placeholder="请输入项目的正式名称，例如：基于Spring Boot的在线商城后台管理系统"
+                                   maxlength="100">
+                            <span class="error-message" id="projectTitleError"></span>
+                        </div>
+
+                        <!-- 项目成员 -->
+                        <div class="form-group">
+                            <label for="projectMembers">
+                                项目成员 <span class="required">*</span>
+                            </label>
+                            <input type="text" id="projectMembers" name="projectMembers"
+                                   placeholder="请输入项目成员姓名，多人请用顿号或逗号分隔，例如：Caspian、张三、李四"
+                                   maxlength="200">
+                            <span class="error-message" id="projectMembersError"></span>
+                        </div>
+
+                        <!-- 项目类型 -->
+                        <div class="form-group">
+                            <label for="projectType">
+                                项目类型 <span class="required">*</span>
+                            </label>
+                            <select id="projectType" name="projectType">
+                                <option value="">-- 请选择项目类型 --</option>
+                                <option value="web-fullstack">Web全栈开发</option>
+                                <option value="web-frontend">Web前端开发</option>
+                                <option value="web-backend">Web后端开发</option>
+                                <option value="mobile-app">移动App开发</option>
+                                <option value="miniapp">微信小程序开发</option>
+                                <option value="data-analysis">数据分析与可视化</option>
+                                <option value="ai-ml">人工智能/机器学习</option>
+                                <option value="embedded">嵌入式/物联网</option>
+                                <option value="other">其他类型</option>
+                            </select>
+                            <span class="error-message" id="projectTypeError"></span>
+                        </div>
+
+                        <!-- 项目起止时间 -->
+                        <div class="form-group">
+                            <label for="projectDuration">
+                                项目起止时间 <span class="required">*</span>
+                            </label>
+                            <input type="text" id="projectDuration" name="projectDuration"
+                                   placeholder="例如：2024年3月 - 2024年10月"
+                                   maxlength="50">
+                            <span class="error-message" id="projectDurationError"></span>
+                        </div>
+
+                        <!-- 项目介绍 -->
+                        <div class="form-group">
+                            <label for="projectDescription">
+                                项目介绍 <span class="required">*</span>
+                            </label>
+                            <textarea id="projectDescription" name="projectDescription"
+                                      placeholder="请详细描述项目的背景、目标、主要功能模块、技术架构等内容。建议不少于100字..."
+                                      rows="8"></textarea>
+                            <span class="error-message" id="projectDescriptionError"></span>
+                        </div>
+
+                        <!-- 技术栈 -->
+                        <div class="form-group">
+                            <label for="projectTech">
+                                技术栈 <span class="required">*</span>
+                            </label>
+                            <input type="text" id="projectTech" name="projectTech"
+                                   placeholder="请列出项目使用的主要技术，例如：Spring Boot 2.7 + Vue 3 + MySQL 8.0 + Redis + Docker"
+                                   maxlength="200">
+                            <span class="error-message" id="projectTechError"></span>
+                        </div>
+
+                        <!-- 个人贡献 -->
+                        <div class="form-group">
+                            <label for="projectContribution">
+                                个人贡献 <span class="required">*</span>
+                            </label>
+                            <textarea id="projectContribution" name="projectContribution"
+                                      placeholder="请详细说明你在项目中承担的角色和具体贡献。建议使用STAR法则描述..."
+                                      rows="6"></textarea>
+                            <span class="error-message" id="projectContributionError"></span>
+                        </div>
+
+                        <!-- 取得成果 -->
+                        <div class="form-group">
+                            <label for="projectAchievement">
+                                取得成果 <span class="required">*</span>
+                            </label>
+                            <textarea id="projectAchievement" name="projectAchievement"
+                                      placeholder="请描述项目取得的具体成果，包括但不限于：上线情况、用户数量、性能指标、获奖情况..."
+                                      rows="6"></textarea>
+                            <span class="error-message" id="projectAchievementError"></span>
+                        </div>
+
+                        <!-- 项目链接（可选） -->
+                        <div class="form-group">
+                            <label for="projectUrl">
+                                项目链接（GitHub/演示地址）
+                            </label>
+                            <input type="url" id="projectUrl" name="projectUrl"
+                                   placeholder="如果项目已部署或开源，请提供相关链接"
+                                   maxlength="200">
+                            <span class="error-message" id="projectUrlError"></span>
+                        </div>
+
+                        <!-- 按钮组 -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-submit" id="submitBtn">
+                                ✓ 提交项目信息
+                            </button>
+                            <button type="reset" class="btn btn-reset" id="resetBtn">
+                                ✗ 重置表单
+                            </button>
+                        </div>
+
+                    </form>
+                    <!-- ===== 表单结束 ===== -->
+
+                </div>
+            </div>
+
+            <!-- ===== 填写指南区域 ===== -->
+            <div class="section" id="guide-section">
+                <h2>二、填写指南</h2>
+                <p>为了确保项目信息的完整性和专业性，建议按照以下指南进行填写：</p>
+
+                <div class="project-item">
+                    <h4>指南1：项目标题</h4>
+                    <p>使用项目正式名称，避免过于口语化。如果项目有中英文名称，建议同时标注。标题应能直观反映项目的核心内容和技术方向。</p>
+                </div>
+
+                <div class="project-item">
+                    <h4>指南2：项目介绍</h4>
+                    <p>建议按照"背景痛点 → 项目目标 → 技术方案 → 功能模块"的逻辑线进行叙述。背景说明为什么要做这个项目（解决了什么问题），目标说明项目要达成什么效果，技术方案说明用到了哪些技术和架构设计，功能模块列举核心功能点。</p>
+                </div>
+
+                <div class="project-item">
+                    <h4>指南3：个人贡献</h4>
+                    <p>使用STAR法则（情境Situation-任务Task-行动Action-结果Result）进行描述。具体说明你承担的角色、完成的具体任务（最好量化，如"编写了15+个接口"）、使用了哪些技术手段、达成了什么可量化的结果。</p>
+                </div>
+
+                <div class="project-item">
+                    <h4>指南4：取得成果</h4>
+                    <p>成果应尽量用数据说话，如用户数、交易量、性能指标（QPS、响应时间）、代码量、获奖等级等。如果有用户反馈或评价，也可以作为成果的一部分进行展示。</p>
+                </div>
+            </div>
+
+            <!-- ===== 已登记项目预览区域 ===== -->
+            <div class="section" id="preview-section">
+                <h2>三、已登记项目预览</h2>
+                <p style="color:#7f8c8d;">（以下为示例数据，实际提交后此处将动态展示已登记的项目列表）</p>
+
+                <table class="env-table">
+                    <tr>
+                        <th style="width:5%;">序号</th>
+                        <th style="width:25%;">项目标题</th>
+                        <th style="width:12%;">项目类型</th>
+                        <th style="width:13%;">项目成员</th>
+                        <th style="width:18%;">技术栈</th>
+                        <th style="width:12%;">时间</th>
+                        <th style="width:15%;">主要成果</th>
+                    </tr>
+                    <tr>
+                        <td style="text-align:center;">1</td>
+                        <td>基于Spring Boot的在线商城后台管理系统</td>
+                        <td>Web全栈开发</td>
+                        <td>Caspian、张三</td>
+                        <td>Spring Boot + Vue 3 + MySQL</td>
+                        <td>2024.03-2024.06</td>
+                        <td>日均商品管理1000+，查询响应&lt;200ms</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:center;">2</td>
+                        <td>校园二手书交易平台</td>
+                        <td>微信小程序开发</td>
+                        <td>Caspian、李四</td>
+                        <td>微信小程序 + Spring Boot</td>
+                        <td>2024.05-2024.08</td>
+                        <td>200+用户注册，撮合交易150+笔</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:center;">3</td>
+                        <td>个人博客系统</td>
+                        <td>Web全栈开发</td>
+                        <td>Caspian（独立）</td>
+                        <td>Vue 3 + Spring Boot + MySQL</td>
+                        <td>2024.09-2024.10</td>
+                        <td>支持Markdown编辑，代码高亮，全文搜索</td>
+                    </tr>
+                </table>
+            </div>
+
+        </td>
+    </tr>
+
+    <!-- 页脚 -->
+    <tr>
+        <td class="footer">
+            <p>© 2025 Caspian | 华南农业大学 数学与信息学院（软件学院） 信息与计算科学专业</p>
+            <p><a href="index.html">返回简历首页</a> | JavaScript表单验证功能已启用 | <a href="#">可视化交互设计</a>课程实验3</p>
+        </td>
+    </tr>
+
+</table>
+<!-- ============ 主表格结束 ============ -->
+
+</body>
+</html>

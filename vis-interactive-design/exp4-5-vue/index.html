@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="Caspian,个人简历,Vue.js,Web前端,可视化交互设计">
+    <meta name="description" content="Caspian的个人首页 - 基于Vue.js构建的动态简历页面">
+    <meta name="author" content="Caspian">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caspian的首页 - Vue版</title>
+
+    <!-- 引入外部CSS样式表 -->
+    <link rel="stylesheet" type="text/css" href="styles.css">
+
+    <!-- ===== 引入 Vue 3 CDN（实验4-5新增） ===== -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <style>
+        /* Vue过渡动画 */
+        .fade-enter-active, .fade-leave-active {
+            transition: opacity 0.5s ease;
+        }
+        .fade-enter-from, .fade-leave-to {
+            opacity: 0;
+        }
+
+        /* 加载状态 */
+        [v-cloak] {
+            display: none;
+        }
+
+        /* 可编辑字段样式 */
+        .editable-field {
+            border: 1px dashed transparent;
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: border-color 0.3s;
+        }
+        .editable-field:hover {
+            border-color: #2980b9;
+            background-color: #f0f8ff;
+        }
+
+        /* 技能筛选按钮 */
+        .filter-btn {
+            display: inline-block;
+            padding: 4px 12px;
+            margin: 0 4px 8px 0;
+            border: 2px solid #2980b9;
+            background: white;
+            color: #2980b9;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+        .filter-btn.active {
+            background: #2980b9;
+            color: white;
+        }
+
+        /* 项目统计数字 */
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #2980b9;
+            text-align: center;
+        }
+        .stat-label {
+            font-size: 13px;
+            color: #7f8c8d;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== Vue 应用挂载点 ===== -->
+<div id="app" v-cloak>
+
+<!-- ============ 主表格开始 ============ -->
+<table class="main-table" border="0" cellpadding="0" cellspacing="0">
+
+    <!-- 顶部横幅 -->
+    <tr>
+        <td class="banner">
+            <h1>{{ personalInfo.name }}的个人首页</h1>
+            <h3>
+                <span v-for="(title, index) in personalInfo.titles" :key="index">
+                    {{ title }}<span v-if="index < personalInfo.titles.length - 1"> | </span>
+                </span>
+            </h3>
+            <p style="margin-top: 10px; font-size: 13px; opacity: 0.7;">
+                ⚡ Vue.js 驱动 | 数据与视图分离 | 响应式更新 | 最后更新：{{ lastUpdate }}
+            </p>
+        </td>
+    </tr>
+
+    <!-- 导航栏 -->
+    <tr>
+        <td class="navbar">
+            <a v-for="nav in navItems" :key="nav.id" :href="nav.href">
+                {{ nav.label }}
+            </a>
+        </td>
+    </tr>
+
+    <!-- 主体内容 -->
+    <tr>
+        <td class="content-area">
+
+            <!-- ========== 基本信息 ========== -->
+            <div class="section" id="profile">
+                <h2>一、基本信息</h2>
+                <table class="info-table" border="0">
+                    <tr>
+                        <td style="width: 70%;">
+                            <table class="info-table" border="0">
+                                <tr v-for="item in profileFields" :key="item.label">
+                                    <td class="label-col">{{ item.label }}：</td>
+                                    <td class="value-col">{{ item.value }}</td>
+                                </tr>
+                                <!-- 展开更多信息 -->
+                                <tr v-if="showMoreInfo">
+                                    <td class="label-col">民族：</td>
+                                    <td class="value-col">汉族</td>
+                                </tr>
+                                <tr v-if="showMoreInfo">
+                                    <td class="label-col">身高：</td>
+                                    <td class="value-col">178cm</td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="text-align:center; padding-top:8px;">
+                                        <button class="filter-btn" @click="showMoreInfo = !showMoreInfo">
+                                            {{ showMoreInfo ? '收起' : '展开更多信息' }}
+                                        </button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                        <td class="avatar-cell">
+                            <img :src="personalInfo.avatar" :alt="personalInfo.name + '的头像'" :title="personalInfo.name">
+                            <p style="color:#888; margin-top:8px;">{{ personalInfo.name }}</p>
+                        </td>
+                    </tr>
+                </table>
+                <p>{{ personalInfo.bio }}</p>
+            </div>
+
+            <!-- ========== 教育背景 ========== -->
+            <div class="section" id="education">
+                <h2>二、教育背景</h2>
+                <table class="info-table" border="0">
+                    <tr>
+                        <td class="label-col">大学：</td>
+                        <td class="value-col">
+                            <strong>{{ education.school }}</strong> — {{ education.college }}<br>
+                            {{ education.major }} | {{ education.degree }} | {{ education.period }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">主修课程：</td>
+                        <td class="value-col">
+                            <span v-for="(course, idx) in education.courses" :key="idx">
+                                {{ course }}<span v-if="idx < education.courses.length - 1">、</span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">GPA：</td>
+                        <td class="value-col">{{ education.gpa }}</td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">英语水平：</td>
+                        <td class="value-col">{{ education.english }}</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ========== 专业技能 ========== -->
+            <div class="section" id="skills">
+                <h2>三、专业技能</h2>
+
+                <!-- 技能分类筛选按钮 -->
+                <div style="text-align:center; margin-bottom:15px;">
+                    <button class="filter-btn" :class="{ active: skillFilter === 'all' }"
+                            @click="skillFilter = 'all'">全部技能</button>
+                    <button class="filter-btn" :class="{ active: skillFilter === cat.id }"
+                            v-for="cat in skillCategories" :key="cat.id"
+                            @click="skillFilter = cat.id">{{ cat.name }}</button>
+                </div>
+
+                <!-- 技能展示区 -->
+                <div v-for="cat in filteredSkillCategories" :key="cat.id">
+                    <h3>{{ cat.name }}</h3>
+                    <div>
+                        <span class="skill-tag" v-for="skill in cat.skills" :key="skill">
+                            {{ skill }}
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 技能统计 -->
+                <div style="margin-top:20px; display:flex; justify-content:space-around;">
+                    <div v-for="stat in skillStats" :key="stat.label">
+                        <div class="stat-number">{{ stat.value }}</div>
+                        <div class="stat-label">{{ stat.label }}</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== 项目经历 ========== -->
+            <div class="section" id="projects">
+                <h2>四、项目经历（共{{ projects.length }}项）</h2>
+
+                <!-- 项目搜索 -->
+                <div style="text-align:center; margin-bottom:15px;">
+                    <input type="text" v-model="projectSearch"
+                           placeholder="🔍 按项目名称或技术栈搜索..."
+                           style="width:400px; padding:8px 12px; border:2px solid #d5dbdb; border-radius:20px; font-size:14px; outline:none;">
+                </div>
+
+                <div class="project-item" v-for="(proj, index) in filteredProjects"
+                     :key="proj.id"
+                     :style="{ borderLeftColor: proj.highlight ? '#e67e22' : '#2980b9' }">
+                    <h4>
+                        {{ proj.highlight ? '⭐ ' : '' }}项目{{ index + 1 }}：{{ proj.title }}
+                        <span v-if="proj.highlight" style="font-size:12px; color:#e67e22;">（重点项目）</span>
+                    </h4>
+                    <p><strong>技术栈：</strong>{{ proj.tech }}</p>
+                    <p><strong>项目描述：</strong>{{ proj.description }}</p>
+                    <p><strong>个人贡献：</strong>{{ proj.contribution }}</p>
+                    <p><strong>项目成果：</strong>{{ proj.achievement }}</p>
+                </div>
+
+                <!-- 项目统计 -->
+                <div style="margin-top:20px; display:flex; justify-content:space-around;">
+                    <div>
+                        <div class="stat-number">{{ projects.length }}</div>
+                        <div class="stat-label">项目总数</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">{{ projects.filter(p => p.highlight).length }}</div>
+                        <div class="stat-label">重点项目</div>
+                    </div>
+                    <div>
+                        <div class="stat-number">{{ techCount }}</div>
+                        <div class="stat-label">涉及技术</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========== 获奖情况 ========== -->
+            <div class="section" id="awards">
+                <h2>五、获奖情况（共{{ awards.length }}项）</h2>
+                <table class="info-table" border="0">
+                    <tr v-for="award in awards" :key="award.id">
+                        <td class="label-col">{{ award.year }}年：</td>
+                        <td class="value-col">
+                            {{ award.title }}
+                            <span v-if="award.level" style="color:#2980b9;">
+                                — {{ award.level }}
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ========== 联系方式 ========== -->
+            <div class="section" id="contact">
+                <h2>六、联系方式</h2>
+                <table class="info-table" border="0">
+                    <tr v-for="contact in contacts" :key="contact.label">
+                        <td class="label-col">{{ contact.label }}：</td>
+                        <td class="value-col">
+                            <a v-if="contact.isLink" :href="contact.href" :target="contact.target || '_self'">
+                                {{ contact.value }}
+                            </a>
+                            <span v-else>{{ contact.value }}</span>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </td>
+    </tr>
+
+    <!-- 页脚 -->
+    <tr>
+        <td class="footer">
+            <p>© {{ currentYear }} {{ personalInfo.name }} |
+            华南农业大学 数学与信息学院（软件学院） 信息与计算科学专业</p>
+            <p>本页面基于 <a href="https://vuejs.org/" target="_blank">Vue.js 3.x</a> 构建 |
+            <a href="#">可视化交互设计</a>课程实验4-5成果 |
+            数据驱动视图 | 响应式更新</p>
+        </td>
+    </tr>
+
+</table>
+<!-- ============ 主表格结束 ============ -->
+
+</div>
+<!-- ===== Vue 应用结束 ===== -->
+
+<!-- ===== Vue 应用初始化脚本 ===== -->
+<script>
+    const { createApp, ref, computed } = Vue;
+
+    const app = createApp({
+        // ========== Vue 数据（data） ==========
+        // 原本写死在HTML中的内容全部改为Vue变量
+        setup() {
+            // ---- 个人信息 ----
+            const personalInfo = ref({
+                name: 'Caspian',
+                titles: ['Web前端开发工程师', 'Java后端开发工程师', '信息与计算科学专业在读'],
+                avatar: 'images/avatar.jpg',
+                bio: '我是华南农业大学数学与信息学院（软件学院）信息与计算科学专业的一名本科生。在校期间，我系统学习了数据结构与算法、操作系统、计算机网络、数据库系统原理、软件工程、Web前端开发、Java企业级开发等核心课程，具备扎实的计算机专业基础。性格沉稳踏实，具有较强的自学能力和团队协作精神，对技术有持续的热情与追求。'
+            });
+
+            // ---- 基本资料字段列表 ----
+            const profileFields = ref([
+                { label: '姓名', value: 'Caspian' },
+                { label: '性别', value: '男' },
+                { label: '出生年月', value: '2000年1月1日' },
+                { label: '籍贯', value: '广东省广州市' },
+                { label: '政治面貌', value: '共青团员' },
+                { label: '学历', value: '本科在读' },
+                { label: '专业', value: '信息与计算科学' },
+                { label: '毕业时间', value: '2027年7月（预计）' }
+            ]);
+
+            // ---- 控制"更多信息"的展开收起 ----
+            const showMoreInfo = ref(false);
+
+            // ---- 教育背景 ----
+            const education = ref({
+                school: '华南农业大学',
+                college: '数学与信息学院（软件学院）',
+                major: '信息与计算科学专业',
+                degree: '本科',
+                period: '2022年9月 - 2027年7月',
+                courses: [
+                    '数据结构与算法', '操作系统', '计算机网络', '数据库系统原理',
+                    '软件工程', 'Java面向对象程序设计', 'Web前端开发技术',
+                    'Java EE企业级开发', '人工智能导论', '软件测试',
+                    '软件项目管理', '编译原理'
+                ],
+                gpa: '4.0 / 5.0（专业前15%）',
+                english: 'CET-6（580分），具备良好的英文技术文档阅读能力'
+            });
+
+            // ---- 技能分类 ----
+            const skillCategories = ref([
+                {
+                    id: 'frontend',
+                    name: '前端开发',
+                    skills: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'Vue.js 3.x',
+                             'Element Plus', 'Bootstrap', 'jQuery', 'AJAX/Axios', '响应式布局']
+                },
+                {
+                    id: 'backend',
+                    name: '后端开发',
+                    skills: ['Java SE', 'Spring Boot', 'Spring MVC', 'Spring Data JPA',
+                             'MyBatis', 'MySQL', 'Redis', 'RESTful API', 'Maven']
+                },
+                {
+                    id: 'tools',
+                    name: '开发工具与平台',
+                    skills: ['Git/GitHub', 'VS Code', 'IntelliJ IDEA', 'Eclipse',
+                             'Postman', 'Docker (基础)', 'Linux 常用命令', 'Chrome DevTools']
+                }
+            ]);
+
+            // ---- 技能分类筛选 ----
+            const skillFilter = ref('all');
+
+            // ---- 计算属性：根据筛选条件过滤技能分类 ----
+            const filteredSkillCategories = computed(() => {
+                if (skillFilter.value === 'all') {
+                    return skillCategories.value;
+                }
+                return skillCategories.value.filter(cat => cat.id === skillFilter.value);
+            });
+
+            // ---- 技能统计 ----
+            const skillStats = computed(() => {
+                const total = skillCategories.value.reduce((sum, cat) => sum + cat.skills.length, 0);
+                return [
+                    { label: '技能分类', value: skillCategories.value.length },
+                    { label: '技能总数', value: total },
+                    { label: '前端技能', value: skillCategories.value.find(c => c.id === 'frontend').skills.length },
+                    { label: '后端技能', value: skillCategories.value.find(c => c.id === 'backend').skills.length }
+                ];
+            });
+
+            // ---- 项目经历 ----
+            const projects = ref([
+                {
+                    id: 1,
+                    title: '基于Spring Boot的在线商城后台管理系统',
+                    tech: 'Spring Boot 2.7 + Spring Data JPA + MySQL 8.0 + Redis + Vue 3 + Element Plus',
+                    description: '开发了一个完整的电商后台管理系统，包括商品管理（CRUD）、用户管理、订单管理、权限控制（基于Spring Security + JWT）、文件上传（阿里云OSS）、数据导出（EasyExcel）等功能模块。采用前后端分离架构，前端使用Vue 3 + Element Plus构建SPA，后端提供RESTful API接口。',
+                    contribution: '独立负责商品管理模块和订单管理模块的设计与开发，编写了20+个RESTful API接口，实现了复杂条件查询和分页排序功能。',
+                    achievement: '系统成功支持日均1000+商品的管理操作，查询响应时间<200ms。',
+                    highlight: true
+                },
+                {
+                    id: 2,
+                    title: '校园二手书交易平台（微信小程序）',
+                    tech: '微信小程序 + Spring Boot + MyBatis-Plus + MySQL + WebSocket',
+                    description: '面向大学生的二手教材交易平台。用户可发布、浏览、搜索二手书籍信息，支持在线聊天（WebSocket实现实时通信）、收藏、评价等功能。后台管理提供审核、统计等功能。',
+                    contribution: '负责前端小程序页面的开发（使用WXML/WXSS/JavaScript），实现了书籍列表的瀑布流布局、搜索过滤、即时通讯等功能模块。',
+                    achievement: '上线测试期间获得校内200+用户注册，成功撮合交易150+笔。',
+                    highlight: true
+                },
+                {
+                    id: 3,
+                    title: '个人博客系统（全栈项目）',
+                    tech: 'Vue 3 + Vite + TypeScript + Spring Boot + MySQL + Markdown编辑器',
+                    description: '搭建了一个支持Markdown编辑的个人技术博客系统。前台展示文章列表、分类标签、搜索、评论功能；后台管理提供文章发布/编辑、分类管理、评论审核等功能。支持代码高亮、文章目录自动生成。',
+                    contribution: '全栈独立开发，从数据库设计到前后端实现全程自主完成。',
+                    achievement: '支持Markdown编辑，代码高亮，全文搜索，响应式布局适配移动端。',
+                    highlight: false
+                }
+            ]);
+
+            // ---- 项目搜索关键词 ----
+            const projectSearch = ref('');
+
+            // ---- 计算属性：根据搜索关键词过滤项目 ----
+            const filteredProjects = computed(() => {
+                if (!projectSearch.value.trim()) {
+                    return projects.value;
+                }
+                const keyword = projectSearch.value.trim().toLowerCase();
+                return projects.value.filter(p =>
+                    p.title.toLowerCase().includes(keyword) ||
+                    p.tech.toLowerCase().includes(keyword) ||
+                    p.description.toLowerCase().includes(keyword)
+                );
+            });
+
+            // ---- 涉及技术总数（去重） ----
+            const techCount = computed(() => {
+                const allTech = new Set();
+                projects.value.forEach(p => {
+                    // 从技术栈字符串中提取各个技术名称
+                    p.tech.split(/[+、,，]/).forEach(t => {
+                        const tech = t.trim();
+                        if (tech) allTech.add(tech);
+                    });
+                });
+                return allTech.size;
+            });
+
+            // ---- 获奖情况 ----
+            const awards = ref([
+                { id: 1, year: 2024, title: '全国大学生数学建模竞赛 广东省二等奖', level: '省级二等奖' },
+                { id: 2, year: 2024, title: '蓝桥杯全国软件和信息技术专业人才大赛 Java组 省赛三等奖', level: '省级三等奖' },
+                { id: 3, year: 2023, title: '华南农业大学"优秀学生干部"荣誉称号', level: '校级荣誉' },
+                { id: 4, year: 2023, title: '校级二等奖学金', level: '校级奖学金' },
+                { id: 5, year: 2022, title: '"外研社杯"全国英语阅读大赛 校级二等奖', level: '校级二等奖' }
+            ]);
+
+            // ---- 联系方式 ----
+            const contacts = ref([
+                { label: '手机', value: '13800000000', isLink: false },
+                { label: '邮箱', value: 'caspian@example.com', isLink: true,
+                  href: 'mailto:caspian@example.com' },
+                { label: 'GitHub', value: 'github.com/caspian-dev', isLink: true,
+                  href: 'https://github.com/caspian-dev', target: '_blank' },
+                { label: '技术博客', value: 'blog.csdn.net/caspian-dev', isLink: true,
+                  href: 'https://blog.csdn.net/caspian-dev', target: '_blank' }
+            ]);
+
+            // ---- 导航栏 ----
+            const navItems = ref([
+                { id: 'profile', label: '基本信息', href: '#profile' },
+                { id: 'education', label: '教育背景', href: '#education' },
+                { id: 'skills', label: '专业技能', href: '#skills' },
+                { id: 'projects', label: '项目经历', href: '#projects' },
+                { id: 'awards', label: '获奖情况', href: '#awards' },
+                { id: 'contact', label: '联系方式', href: '#contact' }
+            ]);
+
+            // ---- 当前年份（页脚使用） ----
+            const currentYear = computed(() => new Date().getFullYear());
+
+            // ---- 最后更新时间 ----
+            const lastUpdate = computed(() => {
+                const now = new Date();
+                return now.getFullYear() + '年' + (now.getMonth() + 1) + '月' + now.getDate() + '日';
+            });
+
+            // ========== 返回所有响应式数据和方法 ==========
+            return {
+                personalInfo,
+                profileFields,
+                showMoreInfo,
+                education,
+                skillCategories,
+                skillFilter,
+                filteredSkillCategories,
+                skillStats,
+                projects,
+                projectSearch,
+                filteredProjects,
+                techCount,
+                awards,
+                contacts,
+                navItems,
+                currentYear,
+                lastUpdate
+            };
+        }
+    });
+
+    // 挂载到 #app
+    app.mount('#app');
+
+    console.log('✅ Vue 3 应用已成功挂载！');
+    console.log('📦 数据与视图已分离，所有页面内容由Vue响应式数据驱动');
+    console.log('🔧 可尝试在控制台修改数据：按F12打开DevTools，切换至Console标签');
+    console.log('   例如输入：document.getElementById("app").__vue_app__ 查看Vue实例');
+</script>
+
+</body>
+</html>

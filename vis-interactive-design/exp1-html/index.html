@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="keywords" content="Caspian,个人简历,Web前端,Java开发,可视化交互设计">
+    <meta name="description" content="Caspian的个人首页与简历 - 展示教育背景、项目经历、专业技能与获奖情况">
+    <meta name="author" content="Caspian">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caspian的首页</title>
+    <style>
+        /* 全局样式 */
+        body {
+            font-family: "Microsoft YaHei", "微软雅黑", SimSun, "宋体", sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 最外层大表格 - 边框不可见 */
+        .main-table {
+            width: 960px;
+            margin: 0 auto;
+            border: 0;
+            border-collapse: collapse;
+            background-color: #ffffff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-table td {
+            border: 0;
+            padding: 0;
+        }
+
+        /* 顶部横幅区域 */
+        .banner {
+            background: linear-gradient(135deg, #1a5276, #2980b9, #3498db);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .banner h1 {
+            font-size: 36px;
+            margin: 0 0 10px 0;
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        .banner h3 {
+            font-size: 18px;
+            margin: 0;
+            font-weight: 400;
+            opacity: 0.9;
+            letter-spacing: 2px;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: #2c3e50;
+            text-align: center;
+            padding: 12px 0;
+        }
+
+        .navbar a {
+            color: #ecf0f1;
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #f39c12;
+        }
+
+        /* 内容区域 */
+        .content-area {
+            padding: 30px;
+        }
+
+        /* 各内容分区 */
+        .section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section h2 {
+            color: #1a5276;
+            font-size: 24px;
+            border-left: 5px solid #2980b9;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin: 15px 0 10px 0;
+        }
+
+        .section h4 {
+            color: #7f8c8d;
+            font-size: 15px;
+            margin: 10px 0;
+        }
+
+        /* 内部信息表格 */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            border: 0;
+        }
+
+        .info-table td {
+            border: 0;
+            padding: 10px 15px;
+            vertical-align: top;
+        }
+
+        .info-table .label-col {
+            width: 120px;
+            font-weight: bold;
+            color: #2980b9;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .info-table .value-col {
+            color: #555;
+        }
+
+        /* 技能标签 */
+        .skill-tag {
+            display: inline-block;
+            background-color: #2980b9;
+            color: white;
+            padding: 5px 14px;
+            margin: 4px 6px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        /* 项目经历条目 */
+        .project-item {
+            background-color: #f8f9fa;
+            border-left: 4px solid #2980b9;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .project-item h4 {
+            color: #1a5276;
+            margin: 0 0 8px 0;
+        }
+
+        .project-item p {
+            margin: 5px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* 头像区域 */
+        .avatar-cell {
+            text-align: center;
+            vertical-align: middle;
+            width: 200px;
+            padding: 20px;
+        }
+
+        .avatar-cell img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 4px solid #2980b9;
+            object-fit: cover;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #2c3e50;
+            color: #bdc3c7;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            color: #f39c12;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ============ 主表格开始（边框不可见） ============ -->
+<table class="main-table" border="0" cellpadding="0" cellspacing="0">
+
+    <!-- 顶部横幅 -->
+    <tr>
+        <td class="banner">
+            <h1>Caspian的个人首页</h1>
+            <h3>Web前端开发工程师 | Java后端开发工程师 | 信息与计算科学专业在读</h3>
+        </td>
+    </tr>
+
+    <!-- 导航栏 -->
+    <tr>
+        <td class="navbar">
+            <a href="#profile">基本信息</a>
+            <a href="#education">教育背景</a>
+            <a href="#skills">专业技能</a>
+            <a href="#projects">项目经历</a>
+            <a href="#awards">获奖情况</a>
+            <a href="#contact">联系方式</a>
+        </td>
+    </tr>
+
+    <!-- 主体内容 -->
+    <tr>
+        <td class="content-area">
+
+            <!-- ========== 基本信息 ========== -->
+            <div class="section" id="profile">
+                <h2>一、基本信息</h2>
+                <table class="info-table" border="0">
+                    <tr>
+                        <td style="width: 70%;">
+                            <table class="info-table" border="0">
+                                <tr>
+                                    <td class="label-col">姓名：</td>
+                                    <td class="value-col">Caspian</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">性别：</td>
+                                    <td class="value-col">男</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">出生年月：</td>
+                                    <td class="value-col">2000年1月1日</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">籍贯：</td>
+                                    <td class="value-col">广东省广州市</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">政治面貌：</td>
+                                    <td class="value-col">共青团员</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">学历：</td>
+                                    <td class="value-col">本科在读</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">专业：</td>
+                                    <td class="value-col">信息与计算科学</td>
+                                </tr>
+                                <tr>
+                                    <td class="label-col">毕业时间：</td>
+                                    <td class="value-col">2027年7月（预计）</td>
+                                </tr>
+                            </table>
+                        </td>
+                        <!-- 头像 -->
+                        <td class="avatar-cell">
+                            <img src="images/avatar.jpg" alt="Caspian的头像" title="Caspian">
+                            <p style="color:#888; margin-top:8px;">个人照片</p>
+                        </td>
+                    </tr>
+                </table>
+                <p style="color:#555; margin-top:10px;">
+                    我是华南农业大学数学与信息学院（软件学院）信息与计算科学专业的一名本科生。
+                    在校期间，我系统学习了<strong>数据结构与算法、操作系统、计算机网络、数据库系统原理、软件工程、
+                    Web前端开发、Java企业级开发</strong>等核心课程，具备扎实的计算机专业基础。
+                    性格沉稳踏实，具有较强的自学能力和团队协作精神，对技术有持续的热情与追求。
+                </p>
+            </div>
+
+            <!-- ========== 教育背景 ========== -->
+            <div class="section" id="education">
+                <h2>二、教育背景</h2>
+                <table class="info-table" border="0">
+                    <tr>
+                        <td class="label-col">大学：</td>
+                        <td class="value-col">
+                            <strong>华南农业大学</strong> — 数学与信息学院（软件学院）<br>
+                            信息与计算科学专业 | 本科 | 2022年9月 - 2027年7月
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">主修课程：</td>
+                        <td class="value-col">
+                            数据结构与算法、操作系统、计算机网络、数据库系统原理、软件工程、
+                            Java面向对象程序设计、Web前端开发技术、Java EE企业级开发、
+                            人工智能导论、软件测试、软件项目管理、编译原理
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">GPA：</td>
+                        <td class="value-col">4.0 / 5.0（专业前15%）</td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">英语水平：</td>
+                        <td class="value-col">CET-6（580分），具备良好的英文技术文档阅读能力</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ========== 专业技能 ========== -->
+            <div class="section" id="skills">
+                <h2>三、专业技能</h2>
+
+                <h3>3.1 前端开发</h3>
+                <div>
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS3</span>
+                    <span class="skill-tag">JavaScript (ES6+)</span>
+                    <span class="skill-tag">Vue.js 3.x</span>
+                    <span class="skill-tag">Element Plus</span>
+                    <span class="skill-tag">Bootstrap</span>
+                    <span class="skill-tag">jQuery</span>
+                    <span class="skill-tag">AJAX/Axios</span>
+                    <span class="skill-tag">响应式布局</span>
+                </div>
+
+                <h3>3.2 后端开发</h3>
+                <div>
+                    <span class="skill-tag">Java SE</span>
+                    <span class="skill-tag">Spring Boot</span>
+                    <span class="skill-tag">Spring MVC</span>
+                    <span class="skill-tag">Spring Data JPA</span>
+                    <span class="skill-tag">MyBatis</span>
+                    <span class="skill-tag">MySQL</span>
+                    <span class="skill-tag">Redis</span>
+                    <span class="skill-tag">RESTful API</span>
+                    <span class="skill-tag">Maven</span>
+                </div>
+
+                <h3>3.3 开发工具与平台</h3>
+                <div>
+                    <span class="skill-tag">Git/GitHub</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">IntelliJ IDEA</span>
+                    <span class="skill-tag">Eclipse</span>
+                    <span class="skill-tag">Postman</span>
+                    <span class="skill-tag">Docker (基础)</span>
+                    <span class="skill-tag">Linux 常用命令</span>
+                    <span class="skill-tag">Chrome DevTools</span>
+                </div>
+            </div>
+
+            <!-- ========== 项目经历 ========== -->
+            <div class="section" id="projects">
+                <h2>四、项目经历</h2>
+
+                <!-- 项目1 -->
+                <div class="project-item">
+                    <h4>项目一：基于Spring Boot的在线商城后台管理系统</h4>
+                    <p><strong>技术栈：</strong>Spring Boot 2.7 + Spring Data JPA + MySQL 8.0 + Redis + Vue 3 + Element Plus</p>
+                    <p><strong>项目描述：</strong>开发了一个完整的电商后台管理系统，包括商品管理（CRUD）、用户管理、
+                    订单管理、权限控制（基于Spring Security + JWT）、文件上传（阿里云OSS）、
+                    数据导出（EasyExcel）等功能模块。采用前后端分离架构，前端使用Vue 3 + Element Plus构建SPA，
+                    后端提供RESTful API接口。</p>
+                    <p><strong>个人贡献：</strong>独立负责商品管理模块和订单管理模块的设计与开发，
+                    编写了20+个RESTful API接口，实现了复杂条件查询和分页排序功能。</p>
+                    <p><strong>项目成果：</strong>系统成功支持日均1000+商品的管理操作，查询响应时间&lt;200ms。</p>
+                </div>
+
+                <!-- 项目2 -->
+                <div class="project-item">
+                    <h4>项目二：校园二手书交易平台（微信小程序）</h4>
+                    <p><strong>技术栈：</strong>微信小程序 + Spring Boot + MyBatis-Plus + MySQL + WebSocket</p>
+                    <p><strong>项目描述：</strong>面向大学生的二手教材交易平台。用户可发布、浏览、搜索二手书籍信息，
+                    支持在线聊天（WebSocket实现实时通信）、收藏、评价等功能。后台管理提供审核、统计等功能。</p>
+                    <p><strong>个人贡献：</strong>负责前端小程序页面的开发（使用WXML/WXSS/JavaScript），
+                    实现了书籍列表的瀑布流布局、搜索过滤、即时通讯等功能模块。</p>
+                    <p><strong>项目成果：</strong>上线测试期间获得校内200+用户注册，成功撮合交易150+笔。</p>
+                </div>
+
+                <!-- 项目3 -->
+                <div class="project-item">
+                    <h4>项目三：个人博客系统（全栈项目）</h4>
+                    <p><strong>技术栈：</strong>Vue 3 + Vite + TypeScript + Spring Boot + MySQL + Markdown编辑器</p>
+                    <p><strong>项目描述：</strong>搭建了一个支持Markdown编辑的个人技术博客系统。前台展示文章列表、
+                    分类标签、搜索、评论功能；后台管理提供文章发布/编辑、分类管理、评论审核等功能。
+                    支持代码高亮、文章目录自动生成。</p>
+                    <p><strong>个人贡献：</strong>全栈独立开发，从数据库设计到前后端实现全程自主完成。</p>
+                </div>
+            </div>
+
+            <!-- ========== 获奖情况 ========== -->
+            <div class="section" id="awards">
+                <h2>五、获奖情况</h2>
+                <table class="info-table" border="0">
+                    <tr>
+                        <td class="label-col">2024年：</td>
+                        <td class="value-col">全国大学生数学建模竞赛 广东省二等奖</td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">2024年：</td>
+                        <td class="value-col">蓝桥杯全国软件和信息技术专业人才大赛 Java组 省赛三等奖</td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">2023年：</td>
+                        <td class="value-col">华南农业大学"优秀学生干部"荣誉称号</td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">2023年：</td>
+                        <td class="value-col">校级二等奖学金</td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">2022年：</td>
+                        <td class="value-col">"外研社杯"全国英语阅读大赛 校级二等奖</td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- ========== 联系方式 ========== -->
+            <div class="section" id="contact">
+                <h2>六、联系方式</h2>
+                <table class="info-table" border="0">
+                    <tr>
+                        <td class="label-col">手机：</td>
+                        <td class="value-col">13800000000</td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">邮箱：</td>
+                        <td class="value-col">
+                            <a href="mailto:caspian@example.com">caspian@example.com</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">GitHub：</td>
+                        <td class="value-col">
+                            <a href="https://github.com/caspian-dev" target="_blank">github.com/caspian-dev</a>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="label-col">技术博客：</td>
+                        <td class="value-col">
+                            <a href="https://blog.csdn.net/caspian-dev" target="_blank">blog.csdn.net/caspian-dev</a>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+
+        </td>
+    </tr>
+
+    <!-- 页脚 -->
+    <tr>
+        <td class="footer">
+            <p>© 2025 Caspian | 华南农业大学 数学与信息学院（软件学院） 信息与计算科学专业</p>
+            <p>本页面的开发是<a href="#">可视化交互设计</a>课程实验的一部分 |
+            最后更新于 2025年X月X日</p>
+        </td>
+    </tr>
+
+</table>
+<!-- ============ 主表格结束 ============ -->
+
+</body>
+</html>
